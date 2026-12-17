@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoolCare | AC Service & Management</title>
+
+<style>
+    
+/* LIVE FLOATING BUBBLE WALLPAPER */
+.bubble-wallpaper {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bubble {
+  position: absolute;
+  bottom: -120px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255,255,255,0.8),
+    rgba(22,197,232,0.15) 45%,
+    rgba(8,127,189,0.08)
+  );
+  border: 1px solid rgba(255,255,255,0.45);
+  box-shadow: inset 0 0 15px rgba(255,255,255,0.3),
+              0 0 15px rgba(22,197,232,0.15);
+  animation: bubbleFloat linear infinite;
+}
+
+@keyframes bubbleFloat {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.8);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-55vh) translateX(35px) scale(1);
+  }
+  90% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-115vh) translateX(-30px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* Keep website content above wallpaper */
+.header,
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Dark mode bubbles */
+body.dark .bubble {
+  border-color: rgba(100,220,255,0.3);
+  box-shadow: 0 0 18px rgba(22,197,232,0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble {
+    animation: none;
+    display: none;
+  }
+}
+
+:root {
+  --primary:#087fbd;
+  --dark-blue:#073b70;
+  --accent:#16c5e8;
+  --background:#ffffff;
+  --light:#eef8ff;
+  --text:#172033;
+  --muted:#64748b;
+  --card:#ffffff;
+  --border:#dce7ef;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:85px;
+}
+
+body {
+  font-family:Arial,sans-serif;
+  background:var(--background);
+  color:var(--text);
+  line-height:1.6;
+  transition:background .3s,color .3s;
+}
+
+body.dark {
+  --background:#101b2b;
+  --light:#17283d;
+  --text:#edf5ff;
+  --muted:#b2c0d1;
+  --card:#1d3047;
+  --border:#35485f;
+}
+
+a {text-decoration:none;}
+button,input,select,textarea {font:inherit;}
+button {cursor:pointer;}
+
+.header {
+  min-height:75px;
+  padding:15px 7%;
+  background:var(--dark-blue);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+.logo {
+  color:white;
+  font-size:25px;
+  font-weight:bold;
+}
+
+nav {
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+nav a {
+  color:white;
+  font-size:14px;
+}
+
+nav a:hover {color:var(--accent);}
+
+.theme-btn,.menu-toggle {
+  background:transparent;
+  border:1px solid #ffffff70;
+  color:white;
+  border-radius:6px;
+  padding:7px 11px;
+}
+
+.menu-toggle {display:none;}
+
+.hero {
+  min-height:520px;
+  padding:75px 9%;
+  background:
+    radial-gradient(circle at 80% 40%,#25c7ed 0%,transparent 30%),
+    linear-gradient(120deg,#073b70,#087fbd);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  overflow:hidden;
+}
+
+.hero-content {max-width:650px;}
+
+.tag,.section-heading span,.contact-section span {
+  color:#17bde4;
+  font-size:13px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+.hero h1 {
+  font-size:clamp(38px,6vw,65px);
+  line-height:1.12;
+  margin:20px 0;
+}
+
+.hero h1 span {color:#64e7ff;}
+
+.hero p {
+  max-width:560px;
+  font-size:17px;
+  margin-bottom:30px;
+  color:#e2f5ff;
+}
+
+.hero-icon {
+  font-size:180px;
+  filter:drop-shadow(0 10px 20px #002d5b70);
+  animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% {transform:translateY(-15px);}
+}
+
+.btn {
+  display:inline-block;
+  background:var(--accent);
+  color:#00304b;
+  padding:12px 22px;
+  border:0;
+  border-radius:7px;
+  font-weight:bold;
+  margin:5px 5px 5px 0;
+  transition:.2s;
+}
+
+.btn:hover {
+  background:#70e8ff;
+  transform:translateY(-2px);
+}
+
+.secondary {
+  background:white;
+  color:var(--dark-blue);
+}
+
+.section {
+  padding:75px 8%;
+  background:var(--background);
+}
+
+.light-bg {background:var(--light);}
+
+.section-heading {
+  text-align:center;
+  margin-bottom:40px;
+}
+
+.section-heading h2,.contact-section h2 {
+  font-size:34px;
+  color:var(--primary);
+  margin:8px 0;
+}
+
+.section-heading p {color:var(--muted);}
+
+.about-content {
+  display:grid;
+  grid-template-columns:1fr 1.5fr;
+  align-items:center;
+  gap:45px;
+  max-width:950px;
+  margin:auto;
+}
+
+.about-icon {
+  min-height:240px;
+  border-radius:20px;
+  background:linear-gradient(135deg,#0a6fae,#1bc8e9);
+  display:grid;
+  place-items:center;
+  font-size:85px;
+}
+
+.about-content h3 {
+  font-size:25px;
+  margin-bottom:12px;
+}
+
+.about-content p {color:var(--muted);}
+
+.stats {
+  display:flex;
+  flex-wrap:wrap;
+  gap:25px;
+  margin-top:25px;
+}
+
+.stats div {
+  display:flex;
+  flex-direction:column;
+}
+
+.stats strong {
+  font-size:25px;
+  color:var(--primary);
+}
+
+.stats small {color:var(--muted);}
+
+.card-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:23px;
+  max-width:1150px;
+  margin:auto;
+}
+
+.card {
+  background:var(--card);
+  padding:28px 23px;
+  border-radius:13px;
+  border:1px solid var(--border);
+  box-shadow:0 5px 18px #00000009;
+  transition:.25s;
+}
+
+.card:hover {
+  transform:translateY(-6px);
+  box-shadow:0 12px 25px #00000012;
+}
+
+.card-icon,.product-icon {
+  font-size:47px;
+  margin-bottom:15px;
+}
+
+.card h3 {
+  color:var(--primary);
+  margin-bottom:10px;
+}
+
+.card p {
+  color:var(--muted);
+  font-size:14px;
+  min-height:65px;
+}
+
+.text-btn {
+  color:var(--primary);
+  background:none;
+  border:none;
+  font-weight:bold;
+  margin-top:15px;
+}
+
+.text-btn:hover {text-decoration:underline;}
+
+.product-card {text-align:center;}
+
+.price {
+  display:block;
+  color:var(--primary);
+  margin:15px 0;
+}
+
+.small-btn {margin:0;}
+
+.search-box {
+  display:block;
+  max-width:480px;
+  width:100%;
+  margin:0 auto 30px;
+  padding:14px;
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--text);
+  border-radius:8px;
+}
+
+.empty-message {
+  text-align:center;
+  color:var(--muted);
+}
+
+.form-box {
+  width:100%;
+  max-width:620px;
+  padding:30px;
+  margin:auto;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  box-shadow:0 5px 20px #0000000d;
+}
+
+.form-box label {
+  display:block;
+  font-weight:bold;
+  margin:14px 0 6px;
+}
+
+.form-box input,.form-box select,.form-box textarea {
+  width:100%;
+  padding:13px;
+  border:1px solid var(--border);
+  border-radius:7px;
+  background:var(--background);
+  color:var(--text);
+  outline-color:var(--primary);
+}
+
+.form-box textarea {resize:vertical;}
+
+.full-btn {
+  width:100%;
+  margin-top:20px;
+}
+
+.calculator-box h3 {
+  color:var(--primary);
+  margin:22px 0 5px;
+}
+
+.calculator-box small {color:var(--muted);}
+
+.success-message {
+  color:#0b9a64;
+  margin-top:15px;
+  font-weight:bold;
+}
+
+.tracking-result {
+  margin-top:18px;
+  padding:12px;
+  border-radius:7px;
+  color:var(--primary);
+  overflow-wrap:anywhere;
+}
+
+.review-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+  max-width:900px;
+  margin:25px auto 0;
+}
+
+.review-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:18px;
+}
+
+.review-card h4 {color:var(--primary);}
+
+.review-card p {
+  color:var(--muted);
+  overflow-wrap:anywhere;
+}
+
+.contact-section {
+  background:var(--dark-blue);
+  color:white;
+  padding:55px 8%;
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:25px;
+}
+
+.contact-section h2 {color:white;}
+.contact-section p {margin-top:8px;}
+
+.contact-details a {
+  color:#6be4ff;
+  overflow-wrap:anywhere;
+}
+
+footer {
+  background:#041e38;
+  color:white;
+  text-align:center;
+  padding:28px 15px;
+}
+
+footer p {
+  font-size:13px;
+  color:#c1d3e4;
+  margin-top:5px;
+}
+
+@media(max-width:850px) {
+  .menu-toggle {display:block;}
+
+  nav {
+    display:none;
+    position:absolute;
+    top:75px;
+    left:0;
+    width:100%;
+    background:var(--dark-blue);
+    padding:20px;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  nav.open {display:flex;}
+
+  .about-content {grid-template-columns:1fr;}
+
+  .about-icon {min-height:180px;}
+
+  .hero-icon {font-size:110px;}
+}
+
+@media(max-width:550px) {
+  .hero {padding:65px 7%;}
+  .hero-icon {display:none;}
+  .section {padding:55px 6%;}
+  .section-heading h2 {font-size:28px;}
+  .form-box {padding:20px;}
+  .contact-section {display:block;}
+  .contact-details {margin-top:25px;}
+}
+</style>
+</head>
+
+<body>
+
+
+
+<header class="header">
+  <a href="#home" class="logo">❄ CoolCare</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+
+  <nav id="navigation">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#products">Products</a>
+    <a href="#booking">Booking</a>
+    <a href="#contact">Contact</a>
+    <button id="themeToggle" class="theme-btn">🌙</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="tag">YOUR COMFORT, OUR PRIORITY</span>
+    <h1>Stay Cool.<br><span>Live Comfortably.</span></h1>
+    <p>Professional AC installation, repair, cleaning and maintenance services for your home and office.</p>
+    <a href="#booking" class="btn">Book a Service →</a>
+    <a href="#services" class="btn secondary">Explore Services</a>
+  </div>
+  <div class="hero-icon">❄️</div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="section-heading">
+    <span>WHO WE ARE</span>
+    <h2>About CoolCare</h2>
+    <p>Complete air-conditioning solutions in one place.</p>
+  </div>
+
+  <div class="about-content">
+    <div class="about-icon">🏠❄️</div>
+    <div>
+      <h3>Comfort you can count on</h3>
+      <p>CoolCare is an AC service and management website project designed to help customers explore air conditioners, understand available services and request service bookings. Our goal is to make AC service information simple and accessible.</p>
+      <div class="stats">
+        <div><strong>24/7</strong><small>Online Enquiry</small></div>
+        <div><strong>6+</strong><small>Service Options</small></div>
+        <div><strong>100%</strong><small>Customer Focus</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section light-bg" id="services">
+  <div class="section-heading">
+    <span>WHAT WE DO</span>
+    <h2>Our Services</h2>
+    <p>Choose the service you need.</p>
+  </div>
+
+  <div class="card-grid">
+    <article class="card">
+      <div class="card-icon">🔧</div>
+      <h3>AC Repair</h3>
+      <p>Inspection and repair support for common AC problems.</p>
+      <button class="text-btn" onclick="chooseService('AC Repair')">Book Service →</button>
+    </article>
+
+    <article class="card">
+      <div class="card-icon">❄️</div>
+      <h3>AC Installation</h3>
+      <p>Installation support for split and window air conditioners.</p>
+      <button class="text-btn" onclick="chooseService('AC Installation')">Book Service →</button>
+    </article>
+
+    <article class="card">
+      <div class="card-icon">🧼</div>
+      <h3>AC Cleaning</h3>
+      <p>Cleaning services to help maintain your AC system.</p>
+      <button class="text-btn" onclick="chooseService('AC Cleaning')">Book Service →</button>
+    </article>
+
+    <article class="card">
+      <div class="card-icon">🛠️</div>
+      <h3>AC Maintenance</h3>
+      <p>Routine inspection and maintenance assistance.</p>
+      <button class="text-btn" onclick="chooseService('AC Maintenance')">Book Service →</button>
+    </article>
+
+    <article class="card">
+      <div class="card-icon">🌬️</div>
+      <h3>Gas Check</h3>
+      <p>AC cooling and refrigerant system inspection.</p>
+      <button class="text-btn" onclick="chooseService('Gas Check')">Book Service →</button>
+    </article>
+
+    <article class="card">
+      <div class="card-icon">🏢</div>
+      <h3>Commercial AC</h3>
+      <p>Air-conditioning service enquiries for workplaces.</p>
+      <button class="text-btn" onclick="chooseService('Commercial AC')">Book Service →</button>
+    </article>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section" id="products">
+  <div class="section-heading">
+    <span>OUR COLLECTION</span>
+    <h2>AC Products</h2>
+    <p>Explore different types of air conditioners.</p>
+  </div>
+
+  <input type="search" id="productSearch" class="search-box" placeholder="Search AC products...">
+
+  <div class="card-grid" id="productGrid">
+    <article class="card product-card" data-name="split ac">
+      <div class="product-icon">❄️</div>
+      <h3>Split AC</h3>
+      <p>Suitable for bedrooms, homes and offices.</p>
+      <strong class="price">From ₹25,000</strong>
+      <button class="btn small-btn" onclick="chooseProduct('Split AC')">Enquire Now</button>
+    </article>
+
+    <article class="card product-card" data-name="window ac">
+      <div class="product-icon">🌬️</div>
+      <h3>Window AC</h3>
+      <p>A compact air-conditioning option for rooms.</p>
+      <strong class="price">From ₹18,000</strong>
+      <button class="btn small-btn" onclick="chooseProduct('Window AC')">Enquire Now</button>
+    </article>
+
+    <article class="card product-card" data-name="cassette ac">
+      <div class="product-icon">🏢</div>
+      <h3>Cassette AC</h3>
+      <p>Designed for many commercial spaces.</p>
+      <strong class="price">Contact for price</strong>
+      <button class="btn small-btn" onclick="chooseProduct('Cassette AC')">Enquire Now</button>
+    </article>
+
+    <article class="card product-card" data-name="portable ac">
+      <div class="product-icon">🧊</div>
+      <h3>Portable AC</h3>
+      <p>A movable cooling option for selected spaces.</p>
+      <strong class="price">From ₹22,000</strong>
+      <button class="btn small-btn" onclick="chooseProduct('Portable AC')">Enquire Now</button>
+    </article>
+  </div>
+
+  <p id="noProducts" class="empty-message" hidden>No products found.</p>
+</section>
+
+<!-- PRICE CALCULATOR -->
+<section class="section light-bg" id="calculator">
+  <div class="section-heading">
+    <span>QUICK ESTIMATE</span>
+    <h2>Service Price Calculator</h2>
+    <p>Check an example service estimate.</p>
+  </div>
+
+  <div class="form-box calculator-box">
+    <label for="priceService">Choose a service</label>
+    <select id="priceService">
+      <option value="499">AC Cleaning – ₹499</option>
+      <option value="799">AC Repair Inspection – ₹799</option>
+      <option value="999">AC Maintenance – ₹999</option>
+      <option value="1499">AC Installation – ₹1,499</option>
+      <option value="599">Gas System Check – ₹599</option>
+    </select>
+
+    <label for="quantity">Number of AC units</label>
+    <input type="number" id="quantity" min="1" max="10" value="1">
+
+    <button class="btn" onclick="calculatePrice()">Calculate Price</button>
+    <h3 id="priceResult">Estimated Total: ₹499</h3>
+    <small>Demo estimates only. Actual charges may vary.</small>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="section" id="booking">
+  <div class="section-heading">
+    <span>GET STARTED</span>
+    <h2>Book Your AC Service</h2>
+    <p>Enter your details to create a demo booking.</p>
+  </div>
+
+  <form class="form-box" id="bookingForm">
+    <label for="customerName">Full Name</label>
+    <input type="text" id="customerName" placeholder="Enter your name" required>
+
+    <label for="customerPhone">Mobile Number</label>
+    <input type="tel" id="customerPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10" required>
+
+    <label for="customerEmail">Email Address</label>
+    <input type="email" id="customerEmail" placeholder="Enter your email" required>
+
+    <label for="bookingService">Select Service</label>
+    <select id="bookingService" required>
+      <option value="">Choose a service</option>
+      <option>AC Repair</option>
+      <option>AC Installation</option>
+      <option>AC Cleaning</option>
+      <option>AC Maintenance</option>
+      <option>Gas Check</option>
+      <option>Commercial AC</option>
+      <option>Split AC Enquiry</option>
+      <option>Window AC Enquiry</option>
+      <option>Cassette AC Enquiry</option>
+      <option>Portable AC Enquiry</option>
+    </select>
+
+    <label for="bookingDate">Preferred Date</label>
+    <input type="date" id="bookingDate" required>
+
+    <label for="customerAddress">Address</label>
+    <textarea id="customerAddress" rows="3" placeholder="Enter your address" required></textarea>
+
+    <button type="submit" class="btn full-btn">Submit Booking</button>
+    <p id="bookingMessage" class="success-message" role="status"></p>
+  </form>
+</section>
+
+<!-- TRACKING -->
+<section class="section light-bg" id="tracking">
+  <div class="section-heading">
+    <span>BOOKING INFORMATION</span>
+    <h2>Track Your Booking</h2>
+    <p>Enter the booking ID received after submitting the form.</p>
+  </div>
+
+  <div class="form-box">
+    <label for="trackingId">Booking ID</label>
+    <input type="text" id="trackingId" placeholder="Example: CC123456">
+    <button class="btn full-btn" onclick="trackBooking()">Track Booking</button>
+    <div id="trackingResult" class="tracking-result" role="status"></div>
+  </div>
+</section>
+
+<!-- FEEDBACK -->
+<section class="section" id="feedback">
+  <div class="section-heading">
+    <span>YOUR OPINION MATTERS</span>
+    <h2>Customer Feedback</h2>
+    <p>Share your feedback about our demo website.</p>
+  </div>
+
+  <form class="form-box" id="feedbackForm">
+    <label for="reviewName">Your Name</label>
+    <input type="text" id="reviewName" placeholder="Enter your name" required>
+
+    <label for="reviewRating">Your Rating</label>
+    <select id="reviewRating">
+      <option value="5">★★★★★ - Excellent</option>
+      <option value="4">★★★★ - Very Good</option>
+      <option value="3">★★★ - Good</option>
+      <option value="2">★★ - Fair</option>
+      <option value="1">★ - Needs Improvement</option>
+    </select>
+
+    <label for="reviewText">Your Feedback</label>
+    <textarea id="reviewText" rows="3" placeholder="Write your feedback..." required></textarea>
+
+    <button class="btn full-btn" type="submit">Submit Feedback</button>
+    <p id="feedbackMessage" class="success-message" role="status"></p>
+  </form>
+
+  <div id="reviewList" class="review-grid"></div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div>
+    <span>GET IN TOUCH</span>
+    <h2>Contact CoolCare</h2>
+    <p>Have a question? Contact our project developer.</p>
+  </div>
+
+  <div class="contact-details">
+    <p>👤 <strong>Developer:</strong> Bhavishya</p>
+    <p>📞 <strong>Phone:</strong> <a href="tel:9350599382">9350599382</a></p>
+    <p>✉️ <strong>Email:</strong> <a href="mailto:bhavishyarohila827@gmail.com">bhavishyarohila827@gmail.com</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <h3>❄ CoolCare</h3>
+  <p>AC Service & Management Website</p>
+  <p>Created by Bhavishya | HTML • CSS • JavaScript</p>
+  <p>© 2026 CoolCare. All Rights Reserved.</p>
+</footer>
+
+<script>
+    
+// LIVE BUBBLE WALLPAPER
+const wallpaper = document.getElementById("bubbleWallpaper");
+
+for (let i = 0; i < 30; i++) {
+  const bubble = document.createElement("div");
+
+  bubble.className = "bubble";
+
+  const size = Math.random() * 65 + 15;
+
+  bubble.style.width = size + "px";
+  bubble.style.height = size + "px";
+  bubble.style.left = Math.random() * 100 + "%";
+
+  bubble.style.animationDuration =
+    (Math.random() * 12 + 8) + "s";
+
+  bubble.style.animationDelay =
+    (Math.random() * 15) + "s";
+
+  wallpaper.appendChild(bubble);
+}
+
+// SAFE LOCAL STORAGE HELPERS
+function readData(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function saveData(key,data) {
+  localStorage.setItem(key,JSON.stringify(data));
+}
+
+// MOBILE MENU
+const menuToggle = document.getElementById("menuToggle");
+const navigation = document.getElementById("navigation");
+
+menuToggle.addEventListener("click",function() {
+  navigation.classList.toggle("open");
+});
+
+navigation.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click",() => {
+    navigation.classList.remove("open");
+  });
+});
+
+// DARK MODE
+const themeToggle = document.getElementById("themeToggle");
+
+if(localStorage.getItem("coolcareTheme") === "dark") {
+  document.body.classList.add("dark");
+  themeToggle.textContent = "☀️";
+}
+
+themeToggle.addEventListener("click",function() {
+  document.body.classList.toggle("dark");
+
+  const darkMode = document.body.classList.contains("dark");
+
+  themeToggle.textContent = darkMode ? "☀️" : "🌙";
+
+  localStorage.setItem("coolcareTheme",darkMode ? "dark" : "light");
+});
+
+// PRODUCT SEARCH
+const productSearch = document.getElementById("productSearch");
+
+productSearch.addEventListener("input",function() {
+  const searchValue = this.value.toLowerCase().trim();
+  const products = document.querySelectorAll(".product-card");
+  let visibleCount = 0;
+
+  products.forEach(product => {
+    const productName = product.dataset.name;
+
+    if(productName.includes(searchValue)) {
+      product.hidden = false;
+      visibleCount++;
+    } else {
+      product.hidden = true;
+    }
+  });
+
+  document.getElementById("noProducts").hidden = visibleCount !== 0;
+});
+
+// SELECT SERVICE
+function chooseService(service) {
+  document.getElementById("bookingService").value = service;
+
+  document.getElementById("booking").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+// SELECT PRODUCT
+function chooseProduct(product) {
+  document.getElementById("bookingService").value = product + " Enquiry";
+
+  document.getElementById("booking").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+// PRICE CALCULATOR
+function calculatePrice() {
+  const price = Number(document.getElementById("priceService").value);
+  const quantity = Number(document.getElementById("quantity").value);
+  const result = document.getElementById("priceResult");
+
+  if(!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
+    result.textContent = "Please enter between 1 and 10 AC units.";
+    return;
+  }
+
+  const total = price * quantity;
+
+  result.textContent = "Estimated Total: ₹" + total.toLocaleString("en-IN");
+}
+
+// MINIMUM BOOKING DATE
+const dateInput = document.getElementById("bookingDate");
+
+const today = new Date();
+
+const localToday = [
+  today.getFullYear(),
+  String(today.getMonth()+1).padStart(2,"0"),
+  String(today.getDate()).padStart(2,"0")
+].join("-");
+
+dateInput.min = localToday;
+
+// BOOKING FORM
+const bookingForm = document.getElementById("bookingForm");
+
+bookingForm.addEventListener("submit",function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const email = document.getElementById("customerEmail").value.trim();
+  const service = document.getElementById("bookingService").value;
+  const date = dateInput.value;
+  const address = document.getElementById("customerAddress").value.trim();
+
+  if(!/^[0-9]{10}$/.test(phone)) {
+    alert("Please enter a valid 10-digit mobile number.");
+    return;
+  }
+
+  if(date < localToday) {
+    alert("Please select today or a future date.");
+    return;
+  }
+
+  const bookingId = "CC" + Date.now().toString().slice(-8);
+
+  const booking = {
+    id:bookingId,
+    name:name,
+    phone:phone,
+    email:email,
+    service:service,
+    date:date,
+    address:address,
+    status:"Booking Received"
+  };
+
+  const bookings = readData("coolcareBookings");
+  bookings.push(booking);
+
+  try {
+    saveData("coolcareBookings",bookings);
+  } catch {
+    alert("Unable to save booking in this browser.");
+    return;
+  }
+
+  document.getElementById("bookingMessage").textContent =
+    "Booking created successfully! Your Booking ID is " + bookingId;
+
+  bookingForm.reset();
+  dateInput.min = localToday;
+});
+
+// TRACK BOOKING
+function trackBooking() {
+  const enteredId = document.getElementById("trackingId")
+    .value.trim().toUpperCase();
+
+  const result = document.getElementById("trackingResult");
+
+  if(!enteredId) {
+    result.textContent = "Please enter your booking ID.";
+    return;
+  }
+
+  const bookings = readData("coolcareBookings");
+
+  const booking = bookings.find(item =>
+    item.id.toUpperCase() === enteredId
+  );
+
+  if(booking) {
+    result.textContent =
+      "Booking found! Service: " + booking.service +
+      " | Date: " + booking.date +
+      " | Status: " + booking.status;
+  } else {
+    result.textContent =
+      "No booking found. Please check your booking ID in this browser.";
+  }
+}
+
+// CUSTOMER FEEDBACK
+const feedbackForm = document.getElementById("feedbackForm");
+
+feedbackForm.addEventListener("submit",function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("reviewName").value.trim();
+  const rating = Number(document.getElementById("reviewRating").value);
+  const message = document.getElementById("reviewText").value.trim();
+
+  const review = {
+    name:name,
+    rating:rating,
+    message:message
+  };
+
+  const reviews = readData("coolcareReviews");
+  reviews.push(review);
+
+  try {
+    saveData("coolcareReviews",reviews);
+  } catch {
+    document.getElementById("feedbackMessage").textContent =
+      "Unable to save feedback in this browser.";
+    return;
+  }
+
+  document.getElementById("feedbackMessage").textContent =
+    "Thank you! Your feedback has been submitted.";
+
+  feedbackForm.reset();
+  displayReviews();
+});
+
+// DISPLAY REVIEWS
+function displayReviews() {
+  const reviews = readData("coolcareReviews");
+  const reviewList = document.getElementById("reviewList");
+
+  reviewList.replaceChildren();
+
+  reviews.slice(-6).reverse().forEach(review => {
+    const card = document.createElement("article");
+    card.className = "review-card";
+
+    const heading = document.createElement("h4");
+    heading.textContent = review.name;
+
+    const stars = document.createElement("p");
+    stars.textContent = "⭐".repeat(review.rating);
+
+    const message = document.createElement("p");
+    message.textContent = review.message;
+
+    card.append(heading,stars,message);
+    reviewList.appendChild(card);
+  });
+}
+
+// LOAD SAVED REVIEWS
+displayReviews();
+</script>
+
+</body>
+</html>
